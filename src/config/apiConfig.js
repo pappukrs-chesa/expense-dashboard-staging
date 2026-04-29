@@ -1,0 +1,118 @@
+
+const APP_ENV = import.meta.env.VITE_APP_ENV || "prod";
+// const APP_ENV = "prod";
+
+const envConfig = {
+  dev: {
+    baseURL: "http://localhost:4000",
+    database: "ashva_live",
+    chesaIncDatabase: "ashva_live",
+    routePrefix: "/finance",
+  },
+  prod: {
+    baseURL: "https://staging-api.chesadentalcare.com",
+    database: "ashva_live",
+    chesaIncDatabase: "ashva_live",
+    routePrefix: "/finance",
+  },
+};
+
+const currentEnv = envConfig[APP_ENV] || envConfig.prod;
+const p = currentEnv.routePrefix;
+
+export const apiConfig = {
+  baseURL: currentEnv.baseURL,
+  database: currentEnv.database,
+  chesaIncDatabase: currentEnv.chesaIncDatabase,
+  appEnv: APP_ENV,
+  routePrefix: p,
+  // Sidebar menu visibility — toggle which sections appear
+  sidebarMenus: {
+    service: false,
+    tada: true,
+    finance: true,
+    admin: true,
+    // test: APP_ENV === "dev",
+    test: true,
+  },
+  imageBaseUrl: APP_ENV === "dev"
+    ? `${currentEnv.baseURL}/uploads/tada/`
+    : "https://chesadentalcare.com/assets/img/tada/",
+  endpoints: {
+    login: `${p}/login`,
+    getTadaClaims: "/tada-claims",
+    getApprovedTadaClaims: "/tada-claims/approved",
+    approveTada: "/tada-claims/approve",
+    rejectTada: "/tada-claims/reject",
+    approveTadaProduction: "/production-expenses/approve",
+    updateTadaSapDoc: "/production-expenses/sap-doc",
+    createTadaJournalEntry: "/journal-entries",
+    createBulkTadaApproval: "/tada-claims/bulk-approve",
+    previewBulkTadaApproval: "/tada-claims/bulk-approve/preview",
+    updatePaymentStatus: "/payments/status",
+    createOutgoingPayment: "/outgoing-payments",
+    submitVendorPayment: "/vendor-payments",
+    getTechnicianGLCode: "/technician-gl-codes",
+    sapTechnicians: "/technician-gl-codes/sap-technicians",
+    validateGlCode: "/technician-gl-codes/validate-gl",
+    syncGlCodes: "/technician-gl-codes/sync",
+    fetchGlCodesFromSap: "/technician-gl-codes/fetch-sap",
+    replicateGlCodes: "/technician-gl-codes/replicate",
+    getBanks: "/bank-management",
+    validateBankCode: "/bank-management/validate",
+    fetchBanksFromSap: "/bank-management/fetch-sap",
+    syncBanks: "/bank-management/sync",
+    cloneBanks: "/bank-management/clone",
+    getBankAccounts: "/bank-accounts",
+    getBankAccountByCode: "/bank-accounts",
+    getProductionExpenses: "/production-expenses",
+    previewProductionPO: "/production-expenses/preview-po",
+    previewProductionInvoice: "/production-expenses/preview-invoice",
+    createServicePO: "/production-expenses/service-po",
+    postProductionInvoice: "/production-expenses/post-invoice",
+    postProductionPayment: "/production-expenses/payment",
+    getCategories: "/categories",
+    createCategory: "/categories",
+    updateCategory: "/categories",
+    syncCategories: "/categories/validate-gl",
+    syncCategoriesFromSap: "/categories/sync-sap",
+    getTestExpenses: "/test-expense",
+    createTestExpense: "/test-expense",
+    getTestExpenseCategories: "/test-expense/categories",
+    getTestExpenseVendors: "/test-expense/vendors",
+    getJournalEntries: "/journal-entries",
+    getVendorPayments: "/vendor-payments",
+    bulkVendorPayment: "/bulk-vendor-payment",
+    previewBulkVendorPayment: "/bulk-vendor-payment/preview",
+    getVendors: "/vendors",
+    createVendor: "/vendors",
+    updateVendor: "/vendors",
+    syncVendors: "/vendors/sync-sap",
+    getEmployeeGlCodeMap: "/employee-glcode-map",
+    createEmployeeGlCodeMap: "/employee-glcode-map",
+    updateEmployeeGlCodeMap: "/employee-glcode-map",
+    bulkCreateEmployeeGlCodeMap: "/employee-glcode-map/bulk",
+    syncEngineersToGlCodeMap: "/employee-glcode-map/sync-engineers",
+    getEmployeeList: "/employee-list",
+    toggleEmployeeActive: "/employee-list",
+    systemHealth: "/system-health",
+    testCreateServiceCall: "/test-service-call",
+    testCustomers: "/test-customers",
+    testGetTechnicians: "/test-technicians",
+    testAssignOnly: "/test-assign",
+    testAllocate: "/test-allocate",
+    testVisitStatus: "/test-visit-status",
+    visitConflicts: "/visit-conflicts",
+    resolveVisitConflict: "/resolve-visit-conflict",
+    pendingClosures: "/pending-closures",
+    resolveClosure: "/resolve-closure",
+    // PI Raised Intimations
+    getPaymentIntimations: "/payment_intimations",
+    approveIntimation: "/payment_intimation",
+    rejectIntimation: "/payment_intimation",
+    markPaidIntimation: "/payment_intimation",
+    processDeleteIntimation: "/payment_intimation",
+  },
+};
+
+export default apiConfig;

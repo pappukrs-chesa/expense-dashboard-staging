@@ -1,0 +1,413 @@
+/* ============================================================
+   Sidebar.css — Jira-style collapsible sidebar
+   Pinned: 240px (always open)
+   Unpinned: 56px (icon-only, expand on hover as flyout)
+   Mobile (<= 992px): overlay with backdrop
+   ============================================================ */
+
+/* ---- Base Sidebar ---- */
+.sidebar {
+  width: 210px;
+  padding: 8px 6px;
+  z-index: 1040;
+  background: #1e293b;
+  color: #e2e8f0;
+  position: fixed;
+  top: 64px;
+  left: 0;
+  height: calc(100% - 64px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex !important;
+  flex-direction: column;
+  box-shadow: 1px 0 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom scrollbar */
+.sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Collapsed state — icon-only bar */
+.sidebar.collapsed {
+  width: 48px;
+  padding: 8px 4px;
+}
+
+/* Flyout state — hover overlay when unpinned */
+.sidebar.flyout {
+  width: 210px;
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.2);
+  z-index: 1045;
+}
+
+/* ---- Backdrop (flyout mode) ---- */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 1035;
+  cursor: pointer;
+  animation: backdropFadeIn 0.2s ease forwards;
+}
+
+/* ---- Sidebar header ---- */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  flex-shrink: 0;
+  padding: 4px 0;
+}
+
+.company-logo {
+  width: 80px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+  transition: all 0.25s ease;
+}
+
+.sidebar.collapsed .company-logo {
+  width: 30px;
+}
+
+.sidebar h5 {
+  color: #ffffff;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  margin: 0;
+  text-align: center;
+  opacity: 0.7;
+}
+
+/* ---- Pin button ---- */
+.sidebar-pin-btn {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  border: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: all 0.2s ease;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.sidebar-pin-btn:hover {
+  background: rgba(99, 102, 241, 0.2);
+  color: #e2e8f0;
+}
+
+/* ---- Navigation Links ---- */
+.sidebar .flex-column.nav {
+  gap: 1px;
+  flex-grow: 1;
+}
+
+.sidebar .nav-link,
+.sidebar-submenu-trigger {
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid transparent;
+}
+
+.sidebar .nav-link:hover,
+.sidebar-submenu-trigger:hover {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ---- Icon styling ---- */
+.sidebar-icon {
+  min-width: 16px;
+  width: 16px;
+  font-size: 14px;
+  margin-right: 10px;
+  opacity: 0.8;
+  transition: all 0.15s ease;
+}
+
+.sidebar-icon-sub {
+  min-width: 14px;
+  width: 14px;
+  font-size: 12px;
+  margin-right: 8px;
+  opacity: 0.65;
+}
+
+/* Collapsed: center icons, hide text */
+.sidebar.collapsed .sidebar-icon {
+  margin-right: 0;
+}
+
+.sidebar.collapsed .nav-link span,
+.sidebar.collapsed .sidebar-submenu-trigger span,
+.sidebar.collapsed .submenu-arrow {
+  display: none;
+}
+
+.sidebar.collapsed .nav-link,
+.sidebar.collapsed .sidebar-submenu-trigger {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+/* ---- Active state ---- */
+.sidebar-option1.active {
+  color: #e2e8f0 !important;
+  font-weight: 600;
+  background: rgba(99, 102, 241, 0.15) !important;
+  border-left: 3px solid #6366f1 !important;
+}
+
+.sidebar.collapsed .sidebar-option1.active {
+  border-left: none !important;
+  border-bottom: 2px solid #6366f1 !important;
+}
+
+/* ---- Submenu ---- */
+.sidebar-submenu-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-submenu-trigger.active {
+  color: #e2e8f0 !important;
+  background: rgba(99, 102, 241, 0.1) !important;
+}
+
+.submenu-arrow {
+  margin-left: auto;
+  font-size: 10px;
+  opacity: 0.5;
+  transition: transform 0.25s ease;
+}
+
+.submenu-arrow.open {
+  transform: rotate(90deg);
+}
+
+.sidebar-submenu {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.25s ease;
+  opacity: 0;
+  padding-left: 6px;
+}
+
+.sidebar-submenu.open {
+  max-height: 300px;
+  opacity: 1;
+  margin-top: 1px;
+}
+
+.sidebar-submenu-item {
+  font-size: 11px !important;
+  padding: 6px 10px !important;
+  border-radius: 5px !important;
+  color: #94a3b8 !important;
+  transition: all 0.15s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  border: 1px solid transparent !important;
+  margin-bottom: 0;
+  position: relative;
+}
+
+.sidebar-submenu-item:hover {
+  color: #e2e8f0 !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  padding-left: 16px !important;
+}
+
+.sidebar-submenu-item.active {
+  color: #e2e8f0 !important;
+  font-weight: 600 !important;
+  background: rgba(99, 102, 241, 0.15) !important;
+  border-left: 3px solid #6366f1 !important;
+}
+
+/* ---- Tooltip for collapsed sidebar ---- */
+.sidebar.collapsed .nav-link[title]:hover::after,
+.sidebar.collapsed .sidebar-submenu-trigger[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  left: 56px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 1046;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border: 1px solid #334155;
+  pointer-events: none;
+}
+
+/* ---- Logout Button ---- */
+.buttonside {
+  margin-top: auto;
+  background: transparent;
+  color: #94a3b8;
+  width: 100%;
+  height: 34px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 12px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-bottom: 12px;
+}
+
+.buttonside:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.buttonside:hover svg {
+  transform: translateX(4px);
+}
+
+.buttonside svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s ease;
+}
+
+.textside {
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   Responsive — Tablet & Mobile (<= 992px)
+   ============================================================ */
+@media (max-width: 992px) {
+  .sidebar {
+    width: 260px;
+    top: 0;
+    height: 100%;
+    transform: translateX(-100%);
+    box-shadow: none;
+    z-index: 1060;
+  }
+
+  .sidebar.flyout,
+  .sidebar:not(.collapsed) {
+    transform: translateX(0);
+    box-shadow: 4px 0 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .sidebar.collapsed {
+    width: 260px;
+    transform: translateX(-100%);
+  }
+
+  .sidebar-backdrop {
+    z-index: 1055;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  /* Larger touch targets */
+  .sidebar .nav-link,
+  .sidebar-submenu-trigger {
+    padding: 12px 16px;
+  }
+
+  .sidebar-submenu-item {
+    padding: 10px 16px !important;
+  }
+
+  /* Disable hover translateX on touch */
+  .sidebar .nav-link:hover,
+  .sidebar-submenu-trigger:hover,
+  .sidebar-submenu-item:hover {
+    transform: none;
+  }
+
+  /* Always show text on mobile */
+  .sidebar.collapsed .nav-link span,
+  .sidebar.collapsed .sidebar-submenu-trigger span,
+  .sidebar.collapsed .submenu-arrow {
+    display: inline;
+  }
+
+  .sidebar.collapsed .sidebar-icon {
+    margin-right: 12px;
+  }
+
+  .sidebar.collapsed .nav-link,
+  .sidebar.collapsed .sidebar-submenu-trigger {
+    justify-content: flex-start;
+    padding: 12px 16px;
+  }
+}
+
+/* ---- Small phones ---- */
+@media (max-width: 575.98px) {
+  .sidebar {
+    width: 240px;
+    padding: 16px 12px;
+  }
+
+  .company-logo {
+    width: 100px;
+  }
+
+  .sidebar h5 {
+    font-size: 10px;
+  }
+}
+
+/* ---- Backdrop animation ---- */
+@keyframes backdropFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -1,0 +1,525 @@
+/* ============================================================
+   Login.css — Production-grade responsive login
+   Breakpoints: xs(<576) sm(576-767) md(768-991) lg(992+)
+   ============================================================ */
+
+/* ---- Base Layout ---- */
+.login-layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  background: url("/images/loginbg1.jpg") no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Dark overlay for contrast */
+.login-layout::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  z-index: 2;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+/* ---- Login Card (Glassmorphism) ---- */
+.login-box {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  animation: floatUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Glow border when authenticating */
+.login-box--loading {
+  border-color: rgba(24, 144, 255, 0.5);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25),
+    0 0 24px rgba(24, 144, 255, 0.15);
+}
+
+/* ---- Logo ---- */
+.login-logo {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  margin: 0 auto 20px auto;
+  display: block;
+}
+
+/* ---- Session Expired Banner ---- */
+.session-expired-banner {
+  background: rgba(239, 68, 68, 0.9);
+  color: #fff;
+  text-align: center;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* ---- Header ---- */
+.login-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.login-title {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ---- Divider ---- */
+.login-divider {
+  border-top-color: rgba(255, 255, 255, 0.2) !important;
+  margin: 16px 0 24px 0 !important;
+}
+
+/* ---- Form Input Overrides ---- */
+.premium-form .ant-input-affix-wrapper {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px;
+  padding: 10px 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.premium-form .ant-input-affix-wrapper:hover,
+.premium-form .ant-input-affix-wrapper-focused {
+  border-color: #1890ff !important;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.premium-form .ant-input {
+  background: transparent !important;
+  font-size: 15px;
+}
+
+.premium-form .site-form-item-icon {
+  color: #1890ff;
+  font-size: 16px;
+}
+
+/* Disabled form state during loading */
+.premium-form .ant-input-affix-wrapper-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.premium-form .ant-checkbox-wrapper {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.login-form-forgot {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  transition: color 0.3s ease;
+  float: right;
+  margin-top: 4px;
+}
+
+.login-form-forgot:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* ---- Submit Button ---- */
+.premium-btn {
+  height: 48px;
+  border-radius: 12px;
+  background: #1890ff;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #fff;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(24, 144, 255, 0.4);
+}
+
+.premium-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(24, 144, 255, 0.6);
+  background: #40a9ff;
+}
+
+.premium-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 2px 10px rgba(24, 144, 255, 0.4);
+}
+
+/* Shine sweep on idle button */
+.premium-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  animation: shine 3s infinite;
+}
+
+/* Loading state — pulsing glow, no shine */
+.premium-btn--loading {
+  background: #096dd9 !important;
+  box-shadow: 0 4px 20px rgba(24, 144, 255, 0.5);
+  animation: btnPulse 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.premium-btn--loading::after {
+  display: none;
+}
+
+.premium-btn:disabled {
+  opacity: 0.85;
+  cursor: not-allowed;
+}
+
+/* ---- Loading Progress Indicator ---- */
+.login-progress {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.login-progress-bar {
+  width: 100%;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+  position: relative;
+}
+
+.login-progress-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 40%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #1890ff, #69c0ff);
+  animation: progressSlide 1.4s ease-in-out infinite;
+}
+
+.login-progress-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.login-progress-text .anticon {
+  color: #69c0ff;
+  font-size: 14px;
+  animation: iconPulse 1.6s ease-in-out infinite;
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  20% {
+    left: 200%;
+  }
+  100% {
+    left: 200%;
+  }
+}
+
+@keyframes btnPulse {
+  0%,
+  100% {
+    box-shadow: 0 4px 20px rgba(24, 144, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 4px 30px rgba(24, 144, 255, 0.7);
+  }
+}
+
+@keyframes progressSlide {
+  0% {
+    left: -40%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes iconPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   Responsive Breakpoints
+   ============================================================ */
+
+/* --- Very small devices (< 360px) --- */
+@media (max-width: 359.98px) {
+  .login-container {
+    padding: 16px 12px;
+  }
+
+  .login-box {
+    padding: 24px 16px;
+    border-radius: 14px;
+  }
+
+  .login-logo {
+    height: 44px;
+    margin-bottom: 12px;
+  }
+
+  .login-title {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+  .login-divider {
+    margin: 10px 0 16px 0 !important;
+  }
+
+  .premium-form .ant-input-affix-wrapper {
+    padding: 8px 12px;
+    border-radius: 10px;
+  }
+
+  .premium-form .ant-input {
+    font-size: 14px;
+  }
+
+  .premium-btn {
+    height: 42px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+
+  .login-form-forgot {
+    font-size: 12px;
+  }
+
+  .premium-form .ant-checkbox-wrapper {
+    font-size: 12px;
+  }
+
+  .login-progress-text {
+    font-size: 11px;
+  }
+}
+
+/* --- Extra small devices (portrait phones, 360px – 575px) --- */
+@media (min-width: 360px) and (max-width: 575.98px) {
+  .login-container {
+    padding: 20px 16px;
+  }
+
+  .login-box {
+    padding: 28px 20px;
+    border-radius: 16px;
+  }
+
+  .login-logo {
+    height: 50px;
+    margin-bottom: 16px;
+  }
+
+  .login-title {
+    font-size: 17px;
+    letter-spacing: 1.5px;
+  }
+
+  .login-divider {
+    margin: 12px 0 20px 0 !important;
+  }
+
+  .premium-form .ant-input-affix-wrapper {
+    padding: 9px 14px;
+  }
+
+  .premium-btn {
+    height: 44px;
+    font-size: 14px;
+  }
+}
+
+/* --- Landscape on small devices (short viewports) --- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .login-container {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 16px;
+    align-items: flex-start;
+    padding-top: 24px;
+  }
+
+  .login-box {
+    padding: 20px 28px;
+    max-width: 400px;
+  }
+
+  .login-logo {
+    height: 36px;
+    margin-bottom: 8px;
+  }
+
+  .login-header {
+    margin-bottom: 8px;
+  }
+
+  .login-title {
+    font-size: 16px;
+  }
+
+  .login-divider {
+    margin: 8px 0 12px 0 !important;
+  }
+
+  .premium-form .ant-form-item {
+    margin-bottom: 12px;
+  }
+
+  .premium-btn {
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .login-progress {
+    margin-top: 12px;
+  }
+}
+
+/* --- Small devices (landscape phones, 576px – 767px) --- */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .login-box {
+    max-width: 400px;
+    padding: 36px;
+  }
+
+  .login-title {
+    font-size: 20px;
+  }
+}
+
+/* --- Medium devices (tablets, 768px – 991px) --- */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .login-box {
+    max-width: 440px;
+    padding: 44px;
+  }
+
+  .login-title {
+    font-size: 22px;
+  }
+
+  .login-logo {
+    height: 64px;
+  }
+}
+
+/* --- Large devices (desktops, 992px+) --- */
+@media (min-width: 992px) {
+  .login-box {
+    max-width: 440px;
+    padding: 48px;
+  }
+
+  .login-logo {
+    height: 68px;
+    margin-bottom: 24px;
+  }
+
+  .login-title {
+    font-size: 24px;
+  }
+}
+
+/* --- Touch device hover fix (prevent sticky hover on mobile) --- */
+@media (hover: none) {
+  .premium-btn:hover:not(:disabled) {
+    transform: none;
+    box-shadow: 0 4px 15px rgba(24, 144, 255, 0.4);
+    background: #1890ff;
+  }
+}
